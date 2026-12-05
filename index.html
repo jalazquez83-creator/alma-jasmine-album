@@ -406,15 +406,51 @@ button { font: inherit; }
   padding: 15px;
 }
 
-.book.turning .page:last-child {
-  animation: pageTurn .5s ease;
-  transform-origin: left center;
+.page-flip {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  z-index: 8;
+  transform-style: preserve-3d;
+  pointer-events: none;
 }
 
-@keyframes pageTurn {
-  0% { transform: rotateY(0); }
-  45% { transform: rotateY(-12deg); }
-  100% { transform: rotateY(0); }
+.page-flip.forward {
+  right: 0;
+  transform-origin: left center;
+  animation: flipForward .75s ease-in-out forwards;
+}
+
+.page-flip.backward {
+  left: 0;
+  transform-origin: right center;
+  animation: flipBackward .75s ease-in-out forwards;
+}
+
+.page-flip-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  overflow: hidden;
+  backface-visibility: hidden;
+  box-shadow: 0 0 18px rgba(0,0,0,.12);
+}
+
+.page-flip-back {
+  transform: rotateY(180deg);
+}
+
+@keyframes flipForward {
+  from { transform: rotateY(0); }
+  to { transform: rotateY(-180deg); }
+}
+
+@keyframes flipBackward {
+  from { transform: rotateY(0); }
+  to { transform: rotateY(180deg); }
 }
 
 @media(max-width:760px) {
@@ -737,18 +773,65 @@ function render() {
   });
 }
 
+
+let isTurning = false;
+
 function turn(dir) {
-  const total = isMobile() ? pages.length : Math.ceil(pages.length/2);
+  const mobile = isMobile();
+  const total = mobile ? pages.length : Math.ceil(pages.length / 2);
 
-  if ((dir > 0 && spread < total-1) || (dir < 0 && spread > 0)) {
+  if (isTurning) return;
+  if (spread + dir < 0 || spread + dir >= total) return;
+
+  if (mobile) {
     spread += dir;
-    spreadEl.classList.remove('turning');
-    void spreadEl.offsetWidth;
-    spreadEl.classList.add('turning');
     render();
+    return;
   }
-}
 
+  isTurning = true;
+
+  const oldLeft = left.innerHTML;
+  const oldRight = right.innerHTML;
+
+  spread += dir;
+  render();
+
+  const newLeft = left.innerHTML;
+  const newRight = right.innerHTML;
+
+  const sheet = document.createElement('div');
+  sheet.className = 'page-flip ' + (dir > 0 ? 'forward' : 'backward');
+
+  const frontContent = dir > 0 ? oldRight : oldLeft;
+  const backContent = dir > 0 ? newLeft : newRight;
+
+  sheet.innerHTML = `
+    <div class="page page-flip-face page-flip-front">
+      ${frontContent}
+    </div>
+    <div class="page page-flip-face page-flip-back">
+      ${backContent}
+    </div>
+  `;
+
+  if (dir > 0) {
+    left.innerHTML = oldLeft;
+    right.innerHTML = newRight;
+  } else {
+    left.innerHTML = newLeft;
+    right.innerHTML = oldRight;
+  }
+
+  spreadEl.appendChild(sheet);
+
+  setTimeout(() => {
+    sheet.remove();
+    render();
+    isTurning = false;
+  }, 780);
+}
+  
 document.getElementById('openBook').addEventListener('click',() => {
   document.getElementById('coverScreen').style.display = 'none';
   document.getElementById('bookArea').classList.add('visible');
