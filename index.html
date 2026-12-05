@@ -49,27 +49,64 @@ button { font: inherit; }
 }
 
 .cover {
-  width: min(100%, 650px);
-  min-height: 590px;
-  border: 1px solid rgba(217,182,110,.6);
-  outline: 1px solid rgba(217,182,110,.25);
-  outline-offset: 9px;
-  padding: 65px 25px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: min(100%, 1000px);
+  min-height: 560px;
+  margin: auto;
+  padding: 65px 5%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(145deg, #461321, #300916);
-  box-shadow: 0 25px 70px #17040c;
+  background:
+    linear-gradient(rgba(35, 3, 13, .12), rgba(35, 3, 13, .25)),
+    url('./images/velvet-background.jpg') center / cover no-repeat;
+  border: 1px solid var(--gold);
+  box-shadow:
+    0 25px 70px #17040c,
+    inset 0 0 35px rgba(0,0,0,.35);
+}
+
+.cover::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  background: url('./images/gold-frame.png') center / 100% 100% no-repeat;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('./images/gold-ornaments.png') center / contain no-repeat;
+  opacity: .45;
+  z-index: 0;
+  pointer-events: none;
 }
 
 .cover-rose {
-  width: 100px;
-  height: 120px;
-  margin-bottom: 20px;
+  position: absolute;
+  left: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36%;
+  max-width: 350px;
+  height: auto;
+  margin: 0;
+  z-index: 2;
+  filter: drop-shadow(0 12px 20px rgba(0,0,0,.45));
 }
 
-.cover-rose svg { width: 100%; height: 100%; }
+.cover-rose img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
 
 .cover-small {
   color: var(--gold);
@@ -77,6 +114,16 @@ button { font: inherit; }
   font-size: 12px;
   text-transform: uppercase;
   margin: 12px 0 25px;
+}
+  .cover-content {
+  position: relative;
+  z-index: 2;
+  width: 62%;
+  margin-left: 36%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
 .cover h1 {
@@ -377,25 +424,81 @@ button { font: inherit; }
 }
 
 @media(max-width:760px) {
-  .cover { min-height: 520px; }
-  .book-area { padding: 25px 10px; }
+
+  .cover {
+    min-height: 620px;
+    padding: 30px 18px;
+  }
+
+  .cover-rose {
+    left: 50%;
+    top: 20px;
+    transform: translateX(-50%);
+    width: 145px;
+    max-width: 42%;
+  }
+
+  .cover-content {
+    width: 100%;
+    margin: 160px 0 0;
+  }
+
+  .cover h1 {
+    font-size: clamp(44px, 12vw, 66px);
+  }
+
+  .cover-small {
+    margin: 0 0 14px;
+  }
+
+  .open-button {
+    margin-top: 32px;
+  }
+
+  .book-area {
+    padding: 25px 10px;
+  }
+
   .book {
     display: block;
     min-height: 590px;
     border-width: 7px;
   }
-  .book::after { display: none; }
+
+  .book::after {
+    display: none;
+  }
+
   .page {
     display: none;
     min-height: 575px;
     padding: 28px 20px 42px;
   }
-  .page.active-mobile { display: block; }
-  .photo-slot { min-height: 135px; }
-  .photo-slot.feature { min-height: 200px; }
-  .book-controls { gap: 10px; }
-  .book-controls button { padding: 10px 12px; font-size: 12px; }
-  .spread-count { font-size: 10px; }
+
+  .page.active-mobile {
+    display: block;
+  }
+
+  .photo-slot {
+    min-height: 135px;
+  }
+
+  .photo-slot.feature {
+    min-height: 200px;
+  }
+
+  .book-controls {
+    gap: 10px;
+  }
+
+  .book-controls button {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .spread-count {
+    font-size: 10px;
+  }
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -411,22 +514,19 @@ button { font: inherit; }
 
 <section class="cover-screen" id="coverScreen">
   <div class="cover">
-    <div class="cover-rose" aria-label="Rosa roja">
-      <svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
-        <path d="M50 53 C48 78 52 95 50 111" stroke="#71804c" stroke-width="3" fill="none"/>
-        <path d="M50 87 C29 68 20 89 48 96" fill="#536b43" stroke="#354c38"/>
-        <path d="M50 77 C69 57 82 76 53 88" fill="#536b43" stroke="#354c38"/>
-        <path d="M50 55 C24 54 26 30 43 31 C34 10 61 5 65 26 C86 20 88 47 66 51 C63 62 42 66 50 55Z" fill="#a51e36" stroke="#d45b65" stroke-width="1.5"/>
-        <path d="M43 34 C35 20 56 16 59 30 C73 25 77 43 61 47 C55 56 41 49 43 34Z" fill="#c52b43"/>
-        <path d="M49 34 C45 26 57 24 61 33 C63 40 53 46 49 40" fill="#7f1028"/>
-        <path d="M37 42 C30 35 39 25 45 33" stroke="#e88788" fill="none" stroke-width="2"/>
-      </svg>
+
+    <div class="cover-rose">
+      <img src="./images/red-rose.png" alt="Rosa roja de terciopelo">
     </div>
-    <div class="cover-small">Una historia para recordar</div>
-    <h1>Alma Jasmine</h1>
-    <div class="cover-subtitle">MIS XV AÑOS</div>
-    <div class="cover-date">04 · 07 · 2026</div>
-    <button class="open-button" id="openBook" type="button">ABRIR MI ÁLBUM</button>
+
+    <div class="cover-content">
+      <div class="cover-small">Una historia para recordar</div>
+      <h1>Alma Jasmine</h1>
+      <div class="cover-subtitle">MIS XV AÑOS</div>
+      <div class="cover-date">04 · 07 · 2026</div>
+      <button class="open-button" id="openBook" type="button">ABRIR MI ÁLBUM</button>
+    </div>
+
   </div>
 </section>
 
