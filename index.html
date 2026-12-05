@@ -533,9 +533,45 @@ button { font: inherit; }
 
 @media(prefers-reduced-motion:reduce) {
   *, *::before, *::after {
-    animation-duration: .01ms !important;
     transition-duration: .01ms !important;
   }
+}
+  
+/* APERTURA FÍSICA DEL ÁLBUM */
+
+.cover-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  perspective: 1800px;
+}
+
+.cover {
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.cover-screen.opening .cover {
+  animation: albumCoverOpen 1.35s cubic-bezier(.65, 0, .35, 1) forwards;
+}
+
+@keyframes albumCoverOpen {
+  0% {
+    transform: rotateY(0deg);
+  }
+
+  75% {
+    transform: rotateY(-155deg);
+  }
+
+  100% {
+    transform: rotateY(-165deg);
+  }
+}
+.book-area {
+  position: relative;
+  z-index: 1;
 }
 </style>
 </head>
@@ -832,13 +868,29 @@ function turn(dir) {
   }, 780);
 }
   
-document.getElementById('openBook').addEventListener('click',() => {
-  document.getElementById('coverScreen').style.display = 'none';
-  document.getElementById('bookArea').classList.add('visible');
+
+const coverScreen = document.getElementById('coverScreen');
+const bookArea = document.getElementById('bookArea');
+const openButton = document.getElementById('openBook');
+
+openButton.addEventListener('click', () => {
+  if (coverScreen.classList.contains('opening')) return;
+
+  bookArea.classList.add('visible');
+
   spread = 0;
   render();
-  window.scrollTo({top:0,behavior:'smooth'});
+
+  openButton.disabled = true;
+  coverScreen.classList.add('opening');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  setTimeout(() => {
+    coverScreen.style.display = 'none';
+  }, 1400);
 });
+
 
 document.getElementById('prevSpread').addEventListener('click',() => turn(-1));
 document.getElementById('nextSpread').addEventListener('click',() => turn(1));
