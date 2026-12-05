@@ -8,6 +8,14 @@
 <title>Alma Jasmine | Mis XV años</title>
 
 <style>
+  @font-face {
+  font-family: 'Scriptina';
+  src: url('./Scriptina%20Pro.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+  
 :root {
   --wine: #350b19;
   --wine-light: #591b2c;
@@ -74,10 +82,13 @@ button { font: inherit; }
 .cover h1 {
   margin: 0;
   color: var(--gold-light);
-  font-family: "Brush Script MT", "Segoe Script", cursive;
+  font-family: 'Scriptina', cursive;
   font-weight: normal;
-  font-size: clamp(48px, 9vw, 78px);
-  text-shadow: 0 2px 12px #1b080b;
+  font-size: clamp(58px, 10vw, 92px);
+  line-height: 1.15;
+  text-shadow:
+    0 2px 3px #1b080b,
+    0 0 18px rgba(217, 182, 110, 0.35);
 }
 
 .cover-subtitle {
