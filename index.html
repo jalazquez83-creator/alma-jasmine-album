@@ -614,73 +614,91 @@ button { font: inherit; }
 </main>
 
 <script>
+
 const chapters = [
   {
-    id:'comienzo',
-    nav:'El comienzo de un sueño',
-    title:'El comienzo de un sueño',
-    phrase:'Todo gran recuerdo comienza con un sueño.',
-    intro:'Quince años de sueños, aprendizajes y momentos que fueron formando una historia única.',
-    photos:['Una fotografía para abrir esta historia'],
-    feature:true
+    id: 'invitacion',
+    nav: 'La invitación',
+    title: 'Una invitación a soñar',
+    phrase: 'El comienzo de una noche inolvidable.',
+    intro: 'Un recuerdo de la invitación que preparé con tanto amor.',
+    photos: ['Mi invitación web'],
+    feature: true
   },
   {
-    id:'pre-xv',
-    nav:'Mi sesión Pre-XV',
-    title:'Mi sesión Pre-XV',
-    phrase:'Hay momentos en los que los sueños empiezan a hacerse realidad.',
-    intro:'Una sesión para guardar esta etapa, sus sueños y toda la belleza de este momento.',
-    photos:['Retrato principal del Pre-XV','Un instante especial','Detalles de la sesión','Otra fotografía favorita']
+    id: 'pre-xv',
+    nav: 'Mi Pre-XV',
+    title: 'Mi sesión Pre-XV',
+    phrase: 'Antes de los quince, ya brillaba mi sueño.',
+    intro: 'Una etapa llena de ilusión, fotografías y momentos para recordar.',
+    photos: [
+      'Retratos de mi Pre-XV',
+      'Mis fotografías favoritas'
+    ],
+    feature: true
   },
   {
-    id:'preparativos',
-    nav:'Los preparativos',
-    title:'Los preparativos',
-    phrase:'Cada detalle guardaba un poquito de ilusión.',
-    intro:'El vestido, los detalles y la emoción de esperar una noche inolvidable.',
-    photos:['El vestido','Maquillaje y peinado','Los últimos preparativos','Un detalle especial']
+    id: 'vida',
+    nav: 'Mi historia',
+    title: 'Mi historia de vida',
+    phrase: 'Quince años de recuerdos que viven en mi corazón.',
+    intro: 'Un recorrido por mi vida, mis recuerdos y todo lo que me trajo hasta aquí.',
+    videos: ['Video de mi vida'],
+    photos: ['Fotografías de mi infancia', 'Momentos de mi historia']
   },
   {
-    id:'noche',
-    nav:'La noche soñada',
-    title:'La noche soñada',
-    phrase:'Y llegó el día que tanto esperamos.',
-    intro:'Las luces se encendieron y la historia que tanto imaginamos se hizo realidad.',
-    photos:['La decoración','La entrada de Alma','Un momento especial','Una vista de la celebración']
+    id: 'preparativos',
+    nav: 'Los preparativos',
+    title: 'Los preparativos',
+    phrase: 'Cada detalle guardaba un poquito de ilusión.',
+    intro: 'La emoción de prepararme para una noche inolvidable.',
+    photos: ['El vestido', 'Maquillaje y peinado']
   },
   {
-    id:'familia',
-    nav:'Mi familia y amigos',
-    title:'Mi familia y amigos',
-    phrase:'Los momentos más hermosos se comparten con quienes amamos.',
-    intro:'Abrazos, sonrisas y personas que hicieron esta noche todavía más especial.',
-    photos:['Con la familia','Con amigos','Un abrazo inolvidable','Momentos espontáneos']
+    id: 'objetos',
+    nav: 'Entrega de objetos',
+    title: 'Una ceremonia especial',
+    phrase: 'Cada objeto guarda un significado y un recuerdo.',
+    intro: 'Un momento lleno de emociones durante mi celebración.',
+    videos: ['Ceremonia de entrega de objetos'],
+    photos: ['La ceremonia', 'Los momentos especiales']
   },
   {
-    id:'vals',
-    nav:'El vals y la celebración',
-    title:'El vals y la celebración',
-    phrase:'Hay instantes que el corazón nunca deja de bailar.',
-    intro:'El vals, los bailes, las risas y esos momentos que merecen volver a vivirse.',
-    photos:['El vals','El baile','La pista de baile','El momento más divertido']
+    id: 'vals',
+    nav: 'Mi vals',
+    title: 'El vals de mis quince',
+    phrase: 'Un instante que quisiera guardar para siempre.',
+    intro: 'La música, los abrazos y la emoción de bailar en mi noche.',
+    videos: ['Video de mi vals'],
+    photos: ['Fotografías de mi vals', 'Momentos del baile']
   },
   {
-    id:'videos',
-    nav:'Recuerdos en movimiento',
-    title:'Recuerdos en movimiento',
-    phrase:'Porque algunas emociones merecen volver a vivirse.',
-    intro:'Hay recuerdos que también se escuchan y se mueven. Aquí guardaremos los videos de esta noche.',
-    videos:['La entrada','El vals','Un momento especial de la fiesta']
+    id: 'baile-sorpresa',
+    nav: 'El baile sorpresa',
+    title: 'Una sorpresa inolvidable',
+    phrase: 'Porque las mejores sorpresas se viven con el corazón.',
+    intro: 'Un baile preparado para llenar de alegría esta noche.',
+    videos: ['Video del baile sorpresa'],
+    photos: ['Fotografías del baile', 'Detrás de escena']
   },
   {
-    id:'carta',
-    nav:'Una carta de mamá',
-    title:'Una carta de mamá',
-    phrase:'Mi amor por vos no tiene edad ni final.',
-    intro:'Unas palabras para llevar con vos, hoy y siempre.',
-    closing:true
+    id: 'familia',
+    nav: 'Familia y amigos',
+    title: 'Con quienes hicieron especial mi noche',
+    phrase: 'Los recuerdos más lindos se comparten.',
+    intro: 'Abrazos, sonrisas y personas que forman parte de mi historia.',
+    photos: ['Mi familia', 'Mis amigos']
+  },
+  {
+    id: 'carta',
+    nav: 'Una carta de mamá',
+    title: 'Una carta de mamá',
+    phrase: 'Mi amor por vos no tiene edad ni final.',
+    intro: 'Unas palabras para llevar con vos, hoy y siempre.',
+    closing: true
   }
 ];
+
 
 const pages = [
   {type:'dedication'},
