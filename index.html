@@ -700,10 +700,24 @@ const chapters = [
 ];
 
 
+
 const pages = [
   {type:'dedication'},
   {type:'index'},
-  ...chapters.map(c => ({type:'chapter', chapter:c.id}))
+  ...chapters.flatMap(c => [
+    {type:'chapter', chapter:c.id},
+    ...(c.videos || []).map(video => ({
+      type:'video',
+      chapter:c.id,
+      video
+    })),
+    ...(c.photos || []).map((photo,i) => ({
+      type: c.feature && i === 0 ? 'photo-full' : 'photo-gallery',
+      chapter:c.id,
+      photo
+    })),
+    ...(c.closing ? [{type:'closing', chapter:c.id}] : [])
+  ])
 ];
 
 let spread = 0;
@@ -718,44 +732,12 @@ function pageShell(content, no) {
   return `${content}<div class="page-number">${no}</div>`;
 }
 
-function chapterPage(c, pageNo) {
-  let html = `<div class="page-content">
-    <div class="page-kicker">${c.phrase}</div>
-    <h3 class="page-title">${c.title}</h3>
-    <p class="page-intro">${c.intro}</p>`;
-
-  if (c.photos) {
-    html += '<div class="photo-layout">';
-    c.photos.forEach((label,i) => {
-      const feature = (c.feature && i === 0) || (i === 0 && c.photos.length > 2);
-      html += `<div class="photo-slot ${feature?'feature':''}">
-        <span class="placeholder">${label}<br><small>Fotografía por incorporar</small></span>
-      </div>`;
-    });
-    html += '</div>';
-  }
-
-  if (c.videos) {
-    c.videos.forEach(v => {
-      html += `<div class="video-slot">▶ &nbsp;${v}<br><small>Video por incorporar</small></div>`;
-    });
-  }
-
-  if (c.closing) {
-    html += `<div class="closing-quote">Que nunca dejes de soñar, de florecer y de escribir tu propia historia.</div>
-      <div class="photo-slot feature"><span class="placeholder">La fotografía final del álbum</span></div>`;
-  }
-
-  html += '</div>';
-  return pageShell(html,pageNo);
-}
-
 function makePage(index) {
   const p = pages[index];
   if (!p) return '';
 
   if (p.type === 'dedication') {
-    const text = `<div class="page-content">
+    return pageShell(`<div class="page-content">
       <h3 class="dedication-title">Para mi amada Almita</h3>
       <div class="dedication">
         <p>Hoy comienza un nuevo capítulo de tu historia. Quince años de sueños, aprendizajes, risas, desafíos y momentos que fueron formando a la maravillosa persona que sos.</p>
@@ -765,13 +747,12 @@ function makePage(index) {
         <p>Porque antes de tus quince, después de tus quince y en cada etapa de tu vida, siempre voy a estar orgullosa de ser tu mamá.</p>
         <div class="dedication-sign">Con todo mi amor, hoy y siempre.<br>Mamá ♥</div>
       </div>
-    </div>`;
-    return pageShell(text,1);
+    </div>`, index+1);
   }
 
   if (p.type === 'index') {
     const list = chapters.map((c,i) =>
-      `<li><a href="#${c.id}" data-chapter="${i}">
+      `<li><a href="#${c.id}" data-chapter="${c.id}">
         <span class="index-num">${String(i+1).padStart(2,'0')}</span>
         <span>${c.nav}</span>
       </a></li>`
@@ -782,11 +763,66 @@ function makePage(index) {
       <h3 class="page-title">Índice de recuerdos</h3>
       <p class="page-intro">Cada página guarda una historia...</p>
       <ol class="index-list">${list}</ol>
-    </div>`,2);
+    </div>`, index+1);
   }
 
-  const ci = chapters.findIndex(c => c.id === p.chapter);
-  return chapterPage(chapters[ci],index+1);
+  const c = chapters.find(ch => ch.id === p.chapter);
+  if (!c) return '';
+
+  if (p.type === 'chapter') {
+    return pageShell(`<div class="page-content">
+      <div class="page-kicker">Una historia para recordar</div>
+      <h3 class="page-title">${c.title}</h3>
+      <p class="page-intro">${c.phrase}</p>
+      <div class="closing-quote">${c.intro}</div>
+    </div>`, index+1);
+  }
+
+  if (p.type === 'video') {
+    return pageShell(`<div class="page-content">
+      <div class="page-kicker">${c.nav}</div>
+      <h3 class="page-title">${c.title}</h3>
+      <p class="page-intro">Un recuerdo para volver a vivir una y otra vez.</p>
+      <div class="video-slot">
+        ▶ &nbsp;${p.video}<br>
+        <small>Video MP4 por incorporar</small>
+      </div>
+    </div>`, index+1);
+  }
+
+  if (p.type === 'photo-full') {
+    return pageShell(`<div class="page-content">
+      <div class="page-kicker">${c.nav}</div>
+      <div class="photo-slot feature">
+        <span class="placeholder">${p.photo}<br>
+        <small>Fotografía protagonista por incorporar</small></span>
+      </div>
+    </div>`, index+1);
+  }
+
+  if (p.type === 'photo-gallery') {
+    return pageShell(`<div class="page-content">
+      <div class="page-kicker">${c.nav}</div>
+      <h3 class="page-title">${p.photo}</h3>
+      <div class="photo-layout">
+        <div class="photo-slot">Fotografía 1</div>
+        <div class="photo-slot">Fotografía 2</div>
+        <div class="photo-slot feature">Fotografía 3</div>
+      </div>
+    </div>`, index+1);
+  }
+
+  if (p.type === 'closing') {
+    return pageShell(`<div class="page-content">
+      <h3 class="page-title">Una historia que continúa...</h3>
+      <div class="closing-quote">
+        Que nunca dejes de soñar, de florecer y de escribir tu propia historia.
+      </div>
+      <div class="photo-slot feature">La fotografía final del álbum</div>
+    </div>`, index+1);
+  }
+
+  return '';
 }
 
 function render() {
@@ -817,14 +853,19 @@ function render() {
   document.getElementById('nextSpread').disabled = spread >= total-1;
 
   document.querySelectorAll('[data-chapter]').forEach(a => {
-    a.addEventListener('click',e => {
-      e.preventDefault();
-      const ci = Number(a.dataset.chapter);
-      const pageIndex = 2+ci;
-      spread = mobile ? pageIndex : Math.floor(pageIndex/2);
-      render();
-    });
+  a.addEventListener('click',e => {
+    e.preventDefault();
+
+    const pageIndex = pages.findIndex(p =>
+      p.type === 'chapter' && p.chapter === a.dataset.chapter
+    );
+
+    if (pageIndex < 0) return;
+
+    spread = mobile ? pageIndex : Math.floor(pageIndex/2);
+    render();
   });
+});
 }
 
 
