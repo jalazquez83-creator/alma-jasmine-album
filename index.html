@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,602 +5,245 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#350b19">
 <title>Alma Jasmine | Mis XV años</title>
-
 <style>
-  @font-face {
+@font-face {
   font-family: 'Scriptina';
   src: url('./Scriptina%20Pro.otf') format('opentype');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
 }
-  
 :root {
-  --wine: #350b19;
-  --wine-light: #591b2c;
-  --gold: #d9b66e;
-  --gold-light: #f3dfaa;
-  --cream: #fff8eb;
-  --ink: #49352d;
-  --green: #354c38;
+  --wine:#350b19; --wine-light:#591b2c; --gold:#d9b66e;
+  --gold-light:#f3dfaa; --cream:#fff8eb; --ink:#49352d;
 }
-
-* { box-sizing: border-box; }
-
+* { box-sizing:border-box; }
+html,body { width:100%; height:100%; margin:0; overflow:hidden; }
 body {
-  margin: 0;
-  min-height: 100vh;
-  background:
-    radial-gradient(ellipse at center, #672536 0%, #350b19 70%);
-  color: var(--gold-light);
-  font-family: Georgia, serif;
+  color:var(--gold-light); font-family:Georgia,serif;
+  background:#350b19 url('./images/velvet-background.jpg') center/cover no-repeat fixed;
 }
-
-button { font: inherit; }
-
+button { font:inherit; }
 .cover-screen {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 30px 18px;
-  text-align: center;
-  perspective: 2200px;
-  box-sizing: border-box;
+  position:fixed; inset:0; z-index:20; display:grid; place-items:center;
+  padding:20px; perspective:2200px; background:transparent;
 }
-
-
 .cover {
-  position: relative;
-  isolation: isolate;
-  transform-origin: left center;
-  transform-style: preserve-3d;
-  backface-visibility: hidden;
-  overflow: hidden;
-  width: min(1100px, 100%);
-  height: 650px;
-  min-height: 650px;
-  margin: auto;
-  padding: 65px 5%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  position:relative; isolation:isolate; overflow:hidden;
+  width:min(1100px, calc(100vw - 40px));
+  height:min(650px, calc(100dvh - 40px));
+  min-height:0; margin:0; padding:clamp(25px,5vw,65px) 5%;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  transform-origin:left center; transform-style:preserve-3d;
+  backface-visibility:hidden;
   background:
-    linear-gradient(rgba(35, 3, 13, .12), rgba(35, 3, 13, .25)),
-    url('./images/velvet-background.jpg') center / cover no-repeat;
-  border: 1px solid var(--gold);
-  box-shadow:
-    0 25px 70px #17040c,
-    inset 0 0 35px rgba(0,0,0,.35);
+    linear-gradient(rgba(35,3,13,.12),rgba(35,3,13,.25)),
+    url('./images/velvet-background.jpg') center/cover no-repeat;
+  border:1px solid var(--gold);
+  box-shadow:0 25px 70px #17040c,inset 0 0 35px rgba(0,0,0,.35);
 }
-
 .cover::before {
-  content: "";
-  position: absolute;
-  inset: 12px;
-  background: url('./images/gold-frame.png') center / 100% 100% no-repeat;
-  z-index: 0;
-  pointer-events: none;
+  content:""; position:absolute; inset:12px;
+  background:url('./images/gold-frame.png') center/100% 100% no-repeat;
+  z-index:0; pointer-events:none;
 }
-
-.cover::after {
-  content: none;
-}
-
 .cover-rose {
-  position: absolute;
-  left: 5%;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 36%;
-  max-width: 350px;
-  height: auto;
-  margin: 0;
-  z-index: 2;
-  filter: drop-shadow(0 12px 20px rgba(0,0,0,.45));
+  position:absolute; left:5%; top:50%; transform:translateY(-50%);
+  width:36%; max-width:350px; z-index:2;
+  filter:drop-shadow(0 12px 20px rgba(0,0,0,.45));
 }
-
-.cover-rose img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
+.cover-rose img { display:block; width:100%; height:auto; object-fit:contain; }
+.cover-content {
+  position:relative; z-index:2; width:62%; margin-left:36%;
+  display:flex; flex-direction:column; align-items:center; text-align:center;
 }
-
 .cover-small {
-  color: var(--gold);
-  letter-spacing: 6px;
-  font-size: 12px;
-  text-transform: uppercase;
-  margin: 12px 0 25px;
+  color:var(--gold); letter-spacing:6px; font-size:12px;
+  text-transform:uppercase; margin:12px 0 25px;
 }
-  .cover-content {
-  position: relative;
-  z-index: 2;
-  width: 62%;
-  margin-left: 36%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
 .cover h1 {
-  margin: 18px 0 0;
-  color: var(--gold-light);
-  font-family: 'Scriptina', cursive;
-  font-weight: normal;
-  font-size: clamp(48px, 8vw, 76px);
-  line-height: 1.35;
-  padding: 12px 0 8px;
-  text-shadow:
-    0 2px 3px #1b080b,
-    0 0 18px rgba(217, 182, 110, 0.35);
+  margin:18px 0 0; color:var(--gold-light); font-family:'Scriptina',cursive;
+  font-weight:normal; font-size:clamp(48px,8vw,76px); line-height:1.25;
+  padding:12px 0 8px; text-shadow:0 2px 3px #1b080b,0 0 18px rgba(217,182,110,.35);
 }
-
-.cover-subtitle {
-  margin-top: 12px;
-  font-size: 13px;
-  letter-spacing: 6px;
-  color: var(--gold);
-}
-
-.cover-date {
-  margin-top: 25px;
-  letter-spacing: 4px;
-  font-size: 14px;
-  color: #fff0d0;
-}
-  
+.cover-subtitle { margin-top:12px; font-size:13px; letter-spacing:6px; color:var(--gold); }
+.cover-date { margin-top:25px; letter-spacing:4px; font-size:14px; color:#fff0d0; }
 .open-button {
-  margin-top: 55px;
-  padding: 13px 30px;
-  color: var(--gold-light);
-  background: transparent;
-  border: 1px solid var(--gold);
-  letter-spacing: 2px;
-  cursor: pointer;
-  transition: .3s;
+  margin-top:clamp(24px,5vh,55px); padding:13px 30px; color:var(--gold-light);
+  background:rgba(30,4,12,.25); border:1px solid var(--gold);
+  letter-spacing:2px; cursor:pointer; transition:.3s;
 }
+.open-button:hover { background:var(--gold); color:var(--wine); }
 
-.open-button:hover {
-  background: var(--gold);
-  color: var(--wine);
-}
-
+/* Escenario único: libro, tapa y controles quedan alineados dentro de la pantalla. */
 .book-area {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  min-height: 100vh;
-  padding: 0;
-  background:
-    linear-gradient(rgba(35, 3, 13, .18), rgba(35, 3, 13, .18)),
-    url('./images/velvet-background.jpg') center / cover no-repeat;
+  position:fixed; inset:0; z-index:10; display:none;
+  padding:clamp(8px,2vh,20px) 18px;
+  background:transparent;
 }
-
 .book-area.visible {
-  display: block;
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr) auto auto;
+  justify-items:center; align-items:center;
+  gap:clamp(5px,1.2vh,12px);
 }
 .book-heading {
-  text-align: center;
-  color: var(--gold);
-  letter-spacing: 4px;
-  font-size: 11px;
-  margin-bottom: 28px;
+  align-self:center; text-align:center; color:var(--gold);
+  letter-spacing:4px; font-size:11px; line-height:1.2;
+  margin:0; padding:2px 0;
 }
-
 .book {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: min(1100px, calc(100% - 36px));
-  height: 650px;
-  min-height: 650px;
-  margin: 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  background: #e6d5b9;
-  border: 10px solid #4a1825;
-  border-radius: 5px;
-  box-shadow:
-    0 25px 70px #16050b,
-    inset 0 0 0 1px #b48d51;
-  perspective: 1800px;
+  position:relative; width:min(1100px,100%); height:100%; max-height:650px;
+  min-height:0; margin:0; display:grid; grid-template-columns:1fr 1fr;
+  background:#e6d5b9; border:10px solid #4a1825; border-radius:5px;
+  box-shadow:0 25px 70px #16050b,inset 0 0 0 1px #b48d51;
+  perspective:1800px; overflow:visible;
 }
-
 .book::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 20px;
-  transform: translateX(-50%);
-  background: linear-gradient(90deg, #bda98d, #f4e8d4, #b9a385);
-  z-index: 3;
-  pointer-events: none;
-  opacity: .65;
+  content:""; position:absolute; top:0; bottom:0; left:50%; width:20px;
+  transform:translateX(-50%);
+  background:linear-gradient(90deg,#bda98d,#f4e8d4,#b9a385);
+  z-index:3; pointer-events:none; opacity:.65;
 }
-
 .page {
-  min-width: 0;
-  min-height: 630px;
-  position: relative;
-  padding: 35px 32px 45px;
-  color: var(--ink);
-  background:
-    linear-gradient(90deg, rgba(120,90,50,.08), transparent 12%),
-    var(--cream);
-  overflow: hidden;
+  min-width:0; min-height:0; height:100%; position:relative;
+  padding:clamp(18px,3vh,35px) clamp(16px,2.6vw,32px) 38px;
+  color:var(--ink);
+  background:linear-gradient(90deg,rgba(120,90,50,.08),transparent 12%),var(--cream);
+  overflow:hidden;
 }
-
 .page:first-child {
-  background:
-    linear-gradient(90deg, rgba(120,90,50,.02), rgba(120,90,50,.10)),
-    var(--cream);
+  background:linear-gradient(90deg,rgba(120,90,50,.02),rgba(120,90,50,.10)),var(--cream);
 }
-
 .page:last-child {
-  background:
-    linear-gradient(270deg, rgba(120,90,50,.02), rgba(120,90,50,.10)),
-    var(--cream);
+  background:linear-gradient(270deg,rgba(120,90,50,.02),rgba(120,90,50,.10)),var(--cream);
 }
-
-.page-content { height: 100%; }
-
+.page-content { height:100%; overflow:hidden; }
 .page-kicker {
-  text-align: center;
-  color: #9c7845;
-  font-size: 11px;
-  letter-spacing: 2px;
-  margin: 8px 0 20px;
+  text-align:center; color:#9c7845; font-size:11px; letter-spacing:2px;
+  margin:8px 0 20px;
 }
-
 .page-title {
-  text-align: center;
-  color: #713044;
-  font-size: clamp(24px, 3vw, 32px);
-  font-weight: normal;
-  margin: 0 0 15px;
-  font-style: italic;
+  text-align:center; color:#713044; font-size:clamp(22px,2.5vw,32px);
+  font-weight:normal; margin:0 0 15px; font-style:italic;
 }
-
 .page-intro {
-  max-width: 430px;
-  margin: 0 auto 24px;
-  text-align: center;
-  color: #826b59;
-  font-size: 14px;
-  line-height: 1.7;
+  max-width:430px; margin:0 auto 24px; text-align:center;
+  color:#826b59; font-size:14px; line-height:1.7;
 }
-
 .page-number {
-  position: absolute;
-  bottom: 16px;
-  left: 0;
-  right: 0;
-  text-align: center;
-  color: #a48a68;
-  font-size: 11px;
+  position:absolute; bottom:12px; left:0; right:0; text-align:center;
+  color:#a48a68; font-size:11px;
 }
-
 .dedication-title {
-  text-align: center;
-  color: #713044;
-  font-size: 27px;
-  font-weight: normal;
-  font-style: italic;
-  margin: 25px 0;
+  text-align:center; color:#713044; font-size:clamp(22px,2.4vw,27px);
+  font-weight:normal; font-style:italic; margin:clamp(8px,2vh,25px) 0;
 }
-
-.dedication {
-  font-size: 14px;
-  line-height: 1.9;
-  text-align: justify;
-  color: #665044;
-}
-
-.dedication p { margin: 0 0 15px; }
-
-.dedication-sign {
-  text-align: center;
-  color: #9b6c39;
-  font-style: italic;
-  margin-top: 30px;
-  line-height: 1.8;
-}
-
-.index-list {
-  list-style: none;
-  padding: 0;
-  margin: 25px 0;
-}
-
-.index-list li { margin: 0 0 15px; }
-
+.dedication { font-size:clamp(12px,1.2vw,14px); line-height:1.65; text-align:justify; color:#665044; }
+.dedication p { margin:0 0 12px; }
+.dedication-sign { text-align:center; color:#9b6c39; font-style:italic; margin-top:18px; line-height:1.7; }
+.index-list { list-style:none; padding:0; margin:20px 0; }
+.index-list li { margin:0 0 clamp(8px,1.5vh,15px); }
 .index-list a {
-  display: flex;
-  gap: 14px;
-  align-items: center;
-  color: #72523e;
-  text-decoration: none;
-  border-bottom: 1px dotted #c7ad88;
-  padding-bottom: 9px;
-  font-size: 14px;
+  display:flex; gap:14px; align-items:center; color:#72523e; text-decoration:none;
+  border-bottom:1px dotted #c7ad88; padding-bottom:8px; font-size:14px;
 }
-
-.index-list a:hover { color: #9a425b; }
-
-.index-num { color: #a17b43; }
-
-.photo-layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 13px;
-  margin-top: 22px;
-}
-
+.index-list a:hover { color:#9a425b; }
+.index-num { color:#a17b43; }
+.photo-layout { display:grid; grid-template-columns:1fr 1fr; gap:13px; margin-top:22px; }
 .photo-slot {
-  min-height: 155px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 12px;
-  border: 1px solid #d8c7a8;
-  background:
-    linear-gradient(135deg, #f4ead9, #e8d9c1);
-  color: #967d60;
-  text-align: center;
-  font-size: 12px;
-  line-height: 1.6;
+  min-height:120px; display:flex; justify-content:center; align-items:center;
+  padding:12px; border:1px solid #d8c7a8;
+  background:linear-gradient(135deg,#f4ead9,#e8d9c1);
+  color:#967d60; text-align:center; font-size:12px; line-height:1.6;
 }
-
-.photo-slot.feature {
-  grid-column: span 2;
-  min-height: 220px;
-}
-
-.placeholder small {
-  display: block;
-  color: #b29a7b;
-  font-size: 10px;
-  margin-top: 8px;
-}
-
+.photo-slot.feature { grid-column:span 2; min-height:180px; }
+.placeholder small { display:block; color:#b29a7b; font-size:10px; margin-top:8px; }
 .video-slot {
-  border: 1px solid #d8c7a8;
-  background: #f0e5d2;
-  margin: 15px 0;
-  padding: 20px;
-  color: #805d49;
-  text-align: center;
-  line-height: 1.8;
+  border:1px solid #d8c7a8; background:#f0e5d2; margin:15px 0;
+  padding:20px; color:#805d49; text-align:center; line-height:1.8;
 }
-
-.closing-quote {
-  text-align: center;
-  color: #9b7041;
-  font-style: italic;
-  font-size: 18px;
-  line-height: 1.7;
-  margin: 30px 0;
-}
-
+.closing-quote { text-align:center; color:#9b7041; font-style:italic; font-size:18px; line-height:1.7; margin:25px 0; }
 .book-controls {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 22px;
-  margin: 25px auto 18px;
+  display:flex; justify-content:center; align-items:center; gap:22px;
+  margin:0; padding:2px 0;
 }
-
 .book-controls button {
-  background: transparent;
-  border: 1px solid var(--gold);
-  color: var(--gold-light);
-  padding: 11px 18px;
-  cursor: pointer;
+  background:rgba(35,3,13,.28); border:1px solid var(--gold);
+  color:var(--gold-light); padding:9px 18px; cursor:pointer;
 }
-
-.book-controls button:disabled {
-  opacity: .35;
-  cursor: not-allowed;
-}
-
-.spread-count {
-  color: var(--gold);
-  font-size: 12px;
-  letter-spacing: 1px;
-}
-
-.book-footer {
-  text-align: center;
-  color: #c6a66b;
-  font-size: 10px;
-  letter-spacing: 3px;
-  padding: 15px;
-}
-
+.book-controls button:disabled { opacity:.35; cursor:not-allowed; }
+.spread-count { color:var(--gold); font-size:12px; letter-spacing:1px; }
+.book-footer { text-align:center; color:#c6a66b; font-size:10px; letter-spacing:3px; padding:2px 0; }
 .page-flip {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 50%;
-  z-index: 8;
-  transform-style: preserve-3d;
-  pointer-events: none;
+  position:absolute; top:0; bottom:0; width:50%; z-index:8;
+  transform-style:preserve-3d; pointer-events:none;
 }
-
-.page-flip.forward {
-  right: 0;
-  transform-origin: left center;
-  animation: flipForward .75s ease-in-out forwards;
-}
-
-.page-flip.backward {
-  left: 0;
-  transform-origin: right center;
-  animation: flipBackward .75s ease-in-out forwards;
-}
-
+.page-flip.forward { right:0; transform-origin:left center; animation:flipForward .75s ease-in-out forwards; }
+.page-flip.backward { left:0; transform-origin:right center; animation:flipBackward .75s ease-in-out forwards; }
 .page-flip-face {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  min-height: 100%;
-  overflow: hidden;
-  backface-visibility: hidden;
-  box-shadow: 0 0 18px rgba(0,0,0,.12);
+  position:absolute; inset:0; width:100%; height:100%; overflow:hidden;
+  backface-visibility:hidden; box-shadow:0 0 18px rgba(0,0,0,.12);
 }
+.page-flip-back { transform:rotateY(180deg); }
+@keyframes flipForward { from{transform:rotateY(0)} to{transform:rotateY(-180deg)} }
+@keyframes flipBackward { from{transform:rotateY(0)} to{transform:rotateY(180deg)} }
 
-.page-flip-back {
-  transform: rotateY(180deg);
+/* La tapa cubre el libro al inicio y gira sin trasladarse. */
+.cover-screen.opening .cover {
+  animation:albumCoverOpen 1.35s cubic-bezier(.65,0,.35,1) forwards;
 }
-
-@keyframes flipForward {
-  from { transform: rotateY(0); }
-  to { transform: rotateY(-180deg); }
-}
-
-@keyframes flipBackward {
-  from { transform: rotateY(0); }
-  to { transform: rotateY(180deg); }
-}
-
-@media(max-width:760px) {
-
-  .cover {
-    min-height: 620px;
-    padding: 30px 18px;
-  }
-
-  .cover-rose {
-    left: 50%;
-    top: 20px;
-    transform: translateX(-50%);
-    width: 145px;
-    max-width: 42%;
-  }
-
-  .cover-content {
-    width: 100%;
-    margin: 160px 0 0;
-  }
-
-  .cover h1 {
-    font-size: clamp(44px, 12vw, 66px);
-  }
-
-  .cover-small {
-    margin: 0 0 14px;
-  }
-
-  .open-button {
-    margin-top: 32px;
-  }
-
-  .book-area {
-    padding: 25px 10px;
-  }
-
-  .book {
-    display: block;
-    min-height: 590px;
-    border-width: 7px;
-  }
-
-  .book::after {
-    display: none;
-  }
-
-  .page {
-    display: none;
-    min-height: 575px;
-    padding: 28px 20px 42px;
-  }
-
-  .page.active-mobile {
-    display: block;
-  }
-
-  .photo-slot {
-    min-height: 135px;
-  }
-
-  .photo-slot.feature {
-    min-height: 200px;
-  }
-
-  .book-controls {
-    gap: 10px;
-  }
-
-  .book-controls button {
-    padding: 10px 12px;
-    font-size: 12px;
-  }
-
-  .spread-count {
-    font-size: 10px;
-  }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  *, *::before, *::after {
-    transition-duration: .01ms !important;
-  }
-}
-
-  .cover-screen.opening .cover {
-  animation: albumCoverOpen 1.35s cubic-bezier(.65, 0, .35, 1) forwards;
-}
-
 @keyframes albumCoverOpen {
-  from {
-    transform: rotateY(0deg);
-  }
-  to {
-    transform: rotateY(-145deg);
-  }
+  from { transform:translate3d(0,0,0) rotateY(0deg); }
+  to { transform:translate3d(0,0,0) rotateY(-145deg); }
 }
 
 @media(max-width:760px) {
-  .book-area {
-    position: fixed;
-    overflow-y: auto;
-  }
-
-  .book {
-    position: relative;
-    top: auto;
-    left: auto;
-    transform: none;
-    width: 100%;
-    height: auto;
-    min-height: 590px;
-    margin: 20px auto;
-  }
+  .cover { width:calc(100vw - 24px); height:calc(100dvh - 24px); padding:20px 14px; }
+  .cover-rose { left:50%; top:8%; transform:translateX(-50%); width:min(34vw,145px); }
+  .cover-content { width:100%; margin:clamp(115px,24vh,170px) 0 0; }
+  .cover h1 { font-size:clamp(42px,11vw,64px); }
+  .cover-small { margin:0 0 12px; letter-spacing:3px; }
+  .cover-subtitle { letter-spacing:4px; }
+  .cover-date { margin-top:16px; }
+  .open-button { margin-top:25px; padding:11px 20px; font-size:12px; }
+  .book-area { padding:8px 8px; }
+  .book-area.visible { grid-template-rows:auto minmax(0,1fr) auto auto; gap:5px; }
+  .book { display:block; width:100%; height:100%; max-height:none; border-width:7px; }
+  .book::after { display:none; }
+  .page { display:none; height:100%; padding:22px 18px 35px; }
+  .page.active-mobile { display:block; }
+  .page-kicker { margin:4px 0 14px; }
+  .page-intro { margin-bottom:15px; font-size:13px; }
+  .dedication { font-size:12px; line-height:1.55; }
+  .dedication p { margin-bottom:9px; }
+  .dedication-sign { margin-top:12px; }
+  .index-list { margin:14px 0; }
+  .index-list li { margin-bottom:8px; }
+  .index-list a { font-size:12px; padding-bottom:6px; }
+  .photo-slot { min-height:100px; }
+  .photo-slot.feature { min-height:145px; }
+  .book-controls { gap:8px; }
+  .book-controls button { padding:8px 10px; font-size:11px; }
+  .spread-count { font-size:10px; }
+  .book-footer { font-size:8px; letter-spacing:2px; }
+}
+@media(max-height:700px) and (min-width:761px) {
+  .book-area { padding-top:6px; padding-bottom:6px; }
+  .book-area.visible { gap:4px; }
+  .book-heading { font-size:9px; }
+  .book-controls button { padding:7px 13px; }
+  .book-footer { font-size:8px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { transition-duration:.01ms !important; animation-duration:.01ms !important; }
 }
 </style>
 </head>
-
 <body>
-
 <section class="cover-screen" id="coverScreen">
   <div class="cover">
-
-    <div class="cover-rose">
-      <img src="./images/red-rose.png" alt="Rosa roja de terciopelo">
-    </div>
-
+    <div class="cover-rose"><img src="./images/red-rose.png" alt="Rosa roja de terciopelo"></div>
     <div class="cover-content">
       <div class="cover-small">Una historia para recordar</div>
       <h1>Alma Jasmine</h1>
@@ -609,382 +251,123 @@ button { font: inherit; }
       <div class="cover-date">04 · 07 · 2026</div>
       <button class="open-button" id="openBook" type="button">ABRIR MI ÁLBUM</button>
     </div>
-
   </div>
 </section>
 
 <main class="book-area" id="bookArea">
   <div class="book-heading">ALMA JASMINE · MIS XV AÑOS</div>
-  
   <section class="book" id="bookSpread" aria-label="Álbum de fotografías">
     <div class="page" id="leftPage"></div>
     <div class="page" id="rightPage"></div>
   </section>
-
   <div class="book-controls">
     <button id="prevSpread" type="button">← Anterior</button>
     <span class="spread-count" id="spreadCount">Páginas 1–2</span>
     <button id="nextSpread" type="button">Siguiente →</button>
   </div>
-
   <div class="book-footer">ALMA JASMINE · MIS XV AÑOS · 2026</div>
 </main>
 
 <script>
-
 const chapters = [
-  {
-    id: 'invitacion',
-    nav: 'La invitación',
-    title: 'Una invitación a soñar',
-    phrase: 'El comienzo de una noche inolvidable.',
-    intro: 'Un recuerdo de la invitación que preparé con tanto amor.',
-    photos: ['Mi invitación web'],
-    feature: true
-  },
-  {
-    id: 'pre-xv',
-    nav: 'Mi Pre-XV',
-    title: 'Mi sesión Pre-XV',
-    phrase: 'Antes de los quince, ya brillaba mi sueño.',
-    intro: 'Una etapa llena de ilusión, fotografías y momentos para recordar.',
-    photos: [
-      'Retratos de mi Pre-XV',
-      'Mis fotografías favoritas'
-    ],
-    feature: true
-  },
-  {
-    id: 'vida',
-    nav: 'Mi historia',
-    title: 'Mi historia de vida',
-    phrase: 'Quince años de recuerdos que viven en mi corazón.',
-    intro: 'Un recorrido por mi vida, mis recuerdos y todo lo que me trajo hasta aquí.',
-    videos: ['Video de mi vida'],
-    photos: ['Fotografías de mi infancia', 'Momentos de mi historia']
-  },
-  {
-    id: 'preparativos',
-    nav: 'Los preparativos',
-    title: 'Los preparativos',
-    phrase: 'Cada detalle guardaba un poquito de ilusión.',
-    intro: 'La emoción de prepararme para una noche inolvidable.',
-    photos: ['El vestido', 'Maquillaje y peinado']
-  },
-  {
-    id: 'objetos',
-    nav: 'Entrega de objetos',
-    title: 'Una ceremonia especial',
-    phrase: 'Cada objeto guarda un significado y un recuerdo.',
-    intro: 'Un momento lleno de emociones durante mi celebración.',
-    videos: ['Ceremonia de entrega de objetos'],
-    photos: ['La ceremonia', 'Los momentos especiales']
-  },
-  {
-    id: 'vals',
-    nav: 'Mi vals',
-    title: 'El vals de mis quince',
-    phrase: 'Un instante que quisiera guardar para siempre.',
-    intro: 'La música, los abrazos y la emoción de bailar en mi noche.',
-    videos: ['Video de mi vals'],
-    photos: ['Fotografías de mi vals', 'Momentos del baile']
-  },
-  {
-    id: 'baile-sorpresa',
-    nav: 'El baile sorpresa',
-    title: 'Una sorpresa inolvidable',
-    phrase: 'Porque las mejores sorpresas se viven con el corazón.',
-    intro: 'Un baile preparado para llenar de alegría esta noche.',
-    videos: ['Video del baile sorpresa'],
-    photos: ['Fotografías del baile', 'Detrás de escena']
-  },
-  {
-    id: 'familia',
-    nav: 'Familia y amigos',
-    title: 'Con quienes hicieron especial mi noche',
-    phrase: 'Los recuerdos más lindos se comparten.',
-    intro: 'Abrazos, sonrisas y personas que forman parte de mi historia.',
-    photos: ['Mi familia', 'Mis amigos']
-  },
-  {
-    id: 'carta',
-    nav: 'Una carta de mamá',
-    title: 'Una carta de mamá',
-    phrase: 'Mi amor por vos no tiene edad ni final.',
-    intro: 'Unas palabras para llevar con vos, hoy y siempre.',
-    closing: true
-  }
+  {id:'invitacion',nav:'La invitación',title:'Una invitación a soñar',phrase:'El comienzo de una noche inolvidable.',intro:'Un recuerdo de la invitación que preparé con tanto amor.',photos:['Mi invitación web'],feature:true},
+  {id:'pre-xv',nav:'Mi Pre-XV',title:'Mi sesión Pre-XV',phrase:'Antes de los quince, ya brillaba mi sueño.',intro:'Una etapa llena de ilusión, fotografías y momentos para recordar.',photos:['Retratos de mi Pre-XV','Mis fotografías favoritas'],feature:true},
+  {id:'vida',nav:'Mi historia',title:'Mi historia de vida',phrase:'Quince años de recuerdos que viven en mi corazón.',intro:'Un recorrido por mi vida, mis recuerdos y todo lo que me trajo hasta aquí.',videos:['Video de mi vida'],photos:['Fotografías de mi infancia','Momentos de mi historia']},
+  {id:'preparativos',nav:'Los preparativos',title:'Los preparativos',phrase:'Cada detalle guardaba un poquito de ilusión.',intro:'La emoción de prepararme para una noche inolvidable.',photos:['El vestido','Maquillaje y peinado']},
+  {id:'objetos',nav:'Entrega de objetos',title:'Una ceremonia especial',phrase:'Cada objeto guarda un significado y un recuerdo.',intro:'Un momento lleno de emociones durante mi celebración.',videos:['Ceremonia de entrega de objetos'],photos:['La ceremonia','Los momentos especiales']},
+  {id:'vals',nav:'Mi vals',title:'El vals de mis quince',phrase:'Un instante que quisiera guardar para siempre.',intro:'La música, los abrazos y la emoción de bailar en mi noche.',videos:['Video de mi vals'],photos:['Fotografías de mi vals','Momentos del baile']},
+  {id:'baile-sorpresa',nav:'El baile sorpresa',title:'Una sorpresa inolvidable',phrase:'Porque las mejores sorpresas se viven con el corazón.',intro:'Un baile preparado para llenar de alegría esta noche.',videos:['Video del baile sorpresa'],photos:['Fotografías del baile','Detrás de escena']},
+  {id:'familia',nav:'Familia y amigos',title:'Con quienes hicieron especial mi noche',phrase:'Los recuerdos más lindos se comparten.',intro:'Abrazos, sonrisas y personas que forman parte de mi historia.',photos:['Mi familia','Mis amigos']},
+  {id:'carta',nav:'Una carta de mamá',title:'Una carta de mamá',phrase:'Mi amor por vos no tiene edad ni final.',intro:'Unas palabras para llevar con vos, hoy y siempre.',closing:true}
 ];
-
-
-
 const pages = [
-  {type:'dedication'},
-  {type:'index'},
+  {type:'dedication'},{type:'index'},
   ...chapters.flatMap(c => [
-    {type:'chapter', chapter:c.id},
-    ...(c.videos || []).map(video => ({
-      type:'video',
-      chapter:c.id,
-      video
-    })),
-    ...(c.photos || []).map((photo,i) => ({
-      type: c.feature && i === 0 ? 'photo-full' : 'photo-gallery',
-      chapter:c.id,
-      photo
-    })),
-    ...(c.closing ? [{type:'closing', chapter:c.id}] : [])
+    {type:'chapter',chapter:c.id},
+    ...(c.videos||[]).map(video=>({type:'video',chapter:c.id,video})),
+    ...(c.photos||[]).map((photo,i)=>({type:c.feature&&i===0?'photo-full':'photo-gallery',chapter:c.id,photo})),
+    ...(c.closing?[{type:'closing',chapter:c.id}]:[])
   ])
 ];
-
-let spread = 0;
-
-const left = document.getElementById('leftPage');
-const right = document.getElementById('rightPage');
-const spreadEl = document.getElementById('bookSpread');
-
-const isMobile = () => window.matchMedia('(max-width:760px)').matches;
-
-function pageShell(content, no) {
-  return `${content}<div class="page-number">${no}</div>`;
-}
-
-function makePage(index) {
-  const p = pages[index];
-  if (!p) return '';
-
-  if (p.type === 'dedication') {
-    return pageShell(`<div class="page-content">
-      <h3 class="dedication-title">Para mi amada Almita</h3>
-      <div class="dedication">
-        <p>Hoy comienza un nuevo capítulo de tu historia. Quince años de sueños, aprendizajes, risas, desafíos y momentos que fueron formando a la maravillosa persona que sos.</p>
-        <p>Si pudiera regalarte algo para toda la vida, sería la posibilidad de verte siempre con los ojos con los que te veo yo: única, valiosa, fuerte y llena de luz.</p>
-        <p>Que nunca dejes de soñar, que tengas el valor de elegir tu propio camino y que, incluso cuando la vida no sea sencilla, jamás olvides cuánto valés y cuánto amor te rodea.</p>
-        <p>Estas páginas guardan fotografías, momentos y recuerdos de un día inolvidable, pero hay algo que ninguna imagen podrá guardar por completo: todo el amor que siento por vos.</p>
-        <p>Porque antes de tus quince, después de tus quince y en cada etapa de tu vida, siempre voy a estar orgullosa de ser tu mamá.</p>
-        <div class="dedication-sign">Con todo mi amor, hoy y siempre.<br>Mamá ♥</div>
-      </div>
-    </div>`, index+1);
+let spread=0, isTurning=false;
+const left=document.getElementById('leftPage');
+const right=document.getElementById('rightPage');
+const spreadEl=document.getElementById('bookSpread');
+const isMobile=()=>window.matchMedia('(max-width:760px)').matches;
+function pageShell(content,no){return `${content}<div class="page-number">${no}</div>`;}
+function makePage(index){
+  const p=pages[index]; if(!p)return '';
+  if(p.type==='dedication') return pageShell(`<div class="page-content">
+    <h3 class="dedication-title">Para mi amada Almita</h3><div class="dedication">
+    <p>Hoy comienza un nuevo capítulo de tu historia. Quince años de sueños, aprendizajes, risas, desafíos y momentos que fueron formando a la maravillosa persona que sos.</p>
+    <p>Si pudiera regalarte algo para toda la vida, sería la posibilidad de verte siempre con los ojos con los que te veo yo: única, valiosa, fuerte y llena de luz.</p>
+    <p>Que nunca dejes de soñar, que tengas el valor de elegir tu propio camino y que, incluso cuando la vida no sea sencilla, jamás olvides cuánto valés y cuánto amor te rodea.</p>
+    <p>Estas páginas guardan fotografías, momentos y recuerdos de un día inolvidable, pero hay algo que ninguna imagen podrá guardar por completo: todo el amor que siento por vos.</p>
+    <p>Porque antes de tus quince, después de tus quince y en cada etapa de tu vida, siempre voy a estar orgullosa de ser tu mamá.</p>
+    <div class="dedication-sign">Con todo mi amor, hoy y siempre.<br>Mamá ♥</div></div></div>`,index+1);
+  if(p.type==='index'){
+    const list=chapters.map((c,i)=>`<li><a href="#${c.id}" data-chapter="${c.id}"><span class="index-num">${String(i+1).padStart(2,'0')}</span><span>${c.nav}</span></a></li>`).join('');
+    return pageShell(`<div class="page-content"><div class="page-kicker">Alma Jasmine · Mis XV años</div>
+      <h3 class="page-title">Índice de recuerdos</h3><p class="page-intro">Cada página guarda una historia...</p>
+      <ol class="index-list">${list}</ol></div>`,index+1);
   }
-
-  if (p.type === 'index') {
-    const list = chapters.map((c,i) =>
-      `<li><a href="#${c.id}" data-chapter="${c.id}">
-        <span class="index-num">${String(i+1).padStart(2,'0')}</span>
-        <span>${c.nav}</span>
-      </a></li>`
-    ).join('');
-
-    return pageShell(`<div class="page-content">
-      <div class="page-kicker">Alma Jasmine · Mis XV años</div>
-      <h3 class="page-title">Índice de recuerdos</h3>
-      <p class="page-intro">Cada página guarda una historia...</p>
-      <ol class="index-list">${list}</ol>
-    </div>`, index+1);
-  }
-
-  const c = chapters.find(ch => ch.id === p.chapter);
-  if (!c) return '';
-
-  if (p.type === 'chapter') {
-    return pageShell(`<div class="page-content">
-      <div class="page-kicker">Una historia para recordar</div>
-      <h3 class="page-title">${c.title}</h3>
-      <p class="page-intro">${c.phrase}</p>
-      <div class="closing-quote">${c.intro}</div>
-    </div>`, index+1);
-  }
-
-  if (p.type === 'video') {
-    return pageShell(`<div class="page-content">
-      <div class="page-kicker">${c.nav}</div>
-      <h3 class="page-title">${c.title}</h3>
-      <p class="page-intro">Un recuerdo para volver a vivir una y otra vez.</p>
-      <div class="video-slot">
-        ▶ &nbsp;${p.video}<br>
-        <small>Video MP4 por incorporar</small>
-      </div>
-    </div>`, index+1);
-  }
-
-  if (p.type === 'photo-full') {
-    return pageShell(`<div class="page-content">
-      <div class="page-kicker">${c.nav}</div>
-      <div class="photo-slot feature">
-        <span class="placeholder">${p.photo}<br>
-        <small>Fotografía protagonista por incorporar</small></span>
-      </div>
-    </div>`, index+1);
-  }
-
-  if (p.type === 'photo-gallery') {
-    return pageShell(`<div class="page-content">
-      <div class="page-kicker">${c.nav}</div>
-      <h3 class="page-title">${p.photo}</h3>
-      <div class="photo-layout">
-        <div class="photo-slot">Fotografía 1</div>
-        <div class="photo-slot">Fotografía 2</div>
-        <div class="photo-slot feature">Fotografía 3</div>
-      </div>
-    </div>`, index+1);
-  }
-
-  if (p.type === 'closing') {
-    return pageShell(`<div class="page-content">
-      <h3 class="page-title">Una historia que continúa...</h3>
-      <div class="closing-quote">
-        Que nunca dejes de soñar, de florecer y de escribir tu propia historia.
-      </div>
-      <div class="photo-slot feature">La fotografía final del álbum</div>
-    </div>`, index+1);
-  }
-
+  const c=chapters.find(ch=>ch.id===p.chapter); if(!c)return '';
+  if(p.type==='chapter') return pageShell(`<div class="page-content"><div class="page-kicker">Una historia para recordar</div>
+    <h3 class="page-title">${c.title}</h3><p class="page-intro">${c.phrase}</p><div class="closing-quote">${c.intro}</div></div>`,index+1);
+  if(p.type==='video') return pageShell(`<div class="page-content"><div class="page-kicker">${c.nav}</div><h3 class="page-title">${c.title}</h3>
+    <p class="page-intro">Un recuerdo para volver a vivir una y otra vez.</p><div class="video-slot">▶ &nbsp;${p.video}<br><small>Video MP4 por incorporar</small></div></div>`,index+1);
+  if(p.type==='photo-full') return pageShell(`<div class="page-content"><div class="page-kicker">${c.nav}</div>
+    <div class="photo-slot feature"><span class="placeholder">${p.photo}<br><small>Fotografía protagonista por incorporar</small></span></div></div>`,index+1);
+  if(p.type==='photo-gallery') return pageShell(`<div class="page-content"><div class="page-kicker">${c.nav}</div><h3 class="page-title">${p.photo}</h3>
+    <div class="photo-layout"><div class="photo-slot">Fotografía 1</div><div class="photo-slot">Fotografía 2</div><div class="photo-slot feature">Fotografía 3</div></div></div>`,index+1);
+  if(p.type==='closing') return pageShell(`<div class="page-content"><h3 class="page-title">Una historia que continúa...</h3>
+    <div class="closing-quote">Que nunca dejes de soñar, de florecer y de escribir tu propia historia.</div>
+    <div class="photo-slot feature">La fotografía final del álbum</div></div>`,index+1);
   return '';
 }
-
-function render() {
-  const mobile = isMobile();
-  const leftIndex = mobile ? spread : spread*2;
-  const rightIndex = mobile ? -1 : leftIndex+1;
-
-  left.innerHTML = makePage(leftIndex) || '';
-  right.innerHTML = rightIndex < pages.length ? makePage(rightIndex) : '';
-
-  if (mobile) {
-    left.classList.add('active-mobile');
-    right.classList.remove('active-mobile');
-  } else {
-    left.classList.remove('active-mobile');
-    right.classList.remove('active-mobile');
-  }
-
-  const total = mobile ? pages.length : Math.ceil(pages.length/2);
-  const start = leftIndex+1;
-  const end = mobile ? start : Math.min(leftIndex+2,pages.length);
-
-  document.getElementById('spreadCount').textContent =
-    mobile ? `Página ${start} de ${pages.length}` :
-    `Páginas ${start}–${end} de ${pages.length}`;
-
-  document.getElementById('prevSpread').disabled = spread === 0;
-  document.getElementById('nextSpread').disabled = spread >= total-1;
-
-  document.querySelectorAll('[data-chapter]').forEach(a => {
-  a.addEventListener('click',e => {
-    e.preventDefault();
-
-    const pageIndex = pages.findIndex(p =>
-      p.type === 'chapter' && p.chapter === a.dataset.chapter
-    );
-
-    if (pageIndex < 0) return;
-
-    spread = mobile ? pageIndex : Math.floor(pageIndex/2);
-    render();
-  });
-});
+function render(){
+  const mobile=isMobile(), leftIndex=mobile?spread:spread*2, rightIndex=mobile?-1:leftIndex+1;
+  left.innerHTML=makePage(leftIndex)||''; right.innerHTML=rightIndex<pages.length?makePage(rightIndex):'';
+  left.classList.toggle('active-mobile',mobile); right.classList.remove('active-mobile');
+  const total=mobile?pages.length:Math.ceil(pages.length/2), start=leftIndex+1, end=mobile?start:Math.min(leftIndex+2,pages.length);
+  document.getElementById('spreadCount').textContent=mobile?`Página ${start} de ${pages.length}`:`Páginas ${start}–${end} de ${pages.length}`;
+  document.getElementById('prevSpread').disabled=spread===0;
+  document.getElementById('nextSpread').disabled=spread>=total-1;
+  document.querySelectorAll('[data-chapter]').forEach(a=>a.addEventListener('click',e=>{
+    e.preventDefault(); const pageIndex=pages.findIndex(p=>p.type==='chapter'&&p.chapter===a.dataset.chapter);
+    if(pageIndex<0)return; spread=mobile?pageIndex:Math.floor(pageIndex/2); render();
+  }));
 }
-
-
-let isTurning = false;
-
-function turn(dir) {
-  const mobile = isMobile();
-  const total = mobile ? pages.length : Math.ceil(pages.length / 2);
-
-  if (isTurning) return;
-  if (spread + dir < 0 || spread + dir >= total) return;
-
-  if (mobile) {
-    spread += dir;
-    render();
-    return;
-  }
-
-  isTurning = true;
-
-  const oldLeft = left.innerHTML;
-  const oldRight = right.innerHTML;
-
-  spread += dir;
-  render();
-
-  const newLeft = left.innerHTML;
-  const newRight = right.innerHTML;
-
-  const sheet = document.createElement('div');
-  sheet.className = 'page-flip ' + (dir > 0 ? 'forward' : 'backward');
-
-  const frontContent = dir > 0 ? oldRight : oldLeft;
-  const backContent = dir > 0 ? newLeft : newRight;
-
-  sheet.innerHTML = `
-    <div class="page page-flip-face page-flip-front">
-      ${frontContent}
-    </div>
-    <div class="page page-flip-face page-flip-back">
-      ${backContent}
-    </div>
-  `;
-
-  if (dir > 0) {
-    left.innerHTML = oldLeft;
-    right.innerHTML = newRight;
-  } else {
-    left.innerHTML = newLeft;
-    right.innerHTML = oldRight;
-  }
-
+function turn(dir){
+  const mobile=isMobile(), total=mobile?pages.length:Math.ceil(pages.length/2);
+  if(isTurning||spread+dir<0||spread+dir>=total)return;
+  if(mobile){spread+=dir;render();return;}
+  isTurning=true;
+  const oldLeft=left.innerHTML,oldRight=right.innerHTML;
+  spread+=dir;render();
+  const newLeft=left.innerHTML,newRight=right.innerHTML;
+  const sheet=document.createElement('div'); sheet.className='page-flip '+(dir>0?'forward':'backward');
+  const frontContent=dir>0?oldRight:oldLeft,backContent=dir>0?newLeft:newRight;
+  sheet.innerHTML=`<div class="page page-flip-face page-flip-front">${frontContent}</div><div class="page page-flip-face page-flip-back">${backContent}</div>`;
+  if(dir>0){left.innerHTML=oldLeft;right.innerHTML=newRight;}else{left.innerHTML=newLeft;right.innerHTML=oldRight;}
   spreadEl.appendChild(sheet);
-
-  setTimeout(() => {
-    sheet.remove();
-    render();
-    isTurning = false;
-  }, 780);
+  setTimeout(()=>{sheet.remove();render();isTurning=false;},780);
 }
-  
-
-const coverScreen = document.getElementById('coverScreen');
-const bookArea = document.getElementById('bookArea');
-const openButton = document.getElementById('openBook');
-
-openButton.addEventListener('click', () => {
-  if (coverScreen.classList.contains('opening')) return;
-
-  bookArea.classList.add('visible');
-
-  spread = 0;
-  render();
-
-  openButton.disabled = true;
-  coverScreen.classList.add('opening');
-
-  setTimeout(() => {
-    coverScreen.style.display = 'none';
-  }, 1400);
+const coverScreen=document.getElementById('coverScreen');
+const bookArea=document.getElementById('bookArea');
+const openButton=document.getElementById('openBook');
+openButton.addEventListener('click',()=>{
+  if(coverScreen.classList.contains('opening'))return;
+  bookArea.classList.add('visible'); spread=0; render();
+  openButton.disabled=true; coverScreen.classList.add('opening');
+  setTimeout(()=>{coverScreen.style.display='none';},1400);
 });
-
-
-document.getElementById('prevSpread').addEventListener('click',() => turn(-1));
-document.getElementById('nextSpread').addEventListener('click',() => turn(1));
-
-window.addEventListener('resize',() => {
-  spread = 0;
-  if (document.getElementById('bookArea').classList.contains('visible')) render();
-});
-
-let touchX = 0;
-
-spreadEl.addEventListener('touchstart',e => {
-  touchX = e.changedTouches[0].screenX;
-},{passive:true});
-
-spreadEl.addEventListener('touchend',e => {
-  const delta = e.changedTouches[0].screenX-touchX;
-  if (Math.abs(delta)>55) turn(delta<0?1:-1);
-},{passive:true});
+document.getElementById('prevSpread').addEventListener('click',()=>turn(-1));
+document.getElementById('nextSpread').addEventListener('click',()=>turn(1));
+window.addEventListener('resize',()=>{spread=0;if(bookArea.classList.contains('visible'))render();});
+let touchX=0;
+spreadEl.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].screenX;},{passive:true});
+spreadEl.addEventListener('touchend',e=>{const delta=e.changedTouches[0].screenX-touchX;if(Math.abs(delta)>55)turn(delta<0?1:-1);},{passive:true});
 </script>
-
 </body>
 </html>
