@@ -421,12 +421,18 @@ function turn(dir){
 }
 const coverScreen=document.getElementById('coverScreen');
 const bookArea=document.getElementById('bookArea');
-const openButton=document.getElementById('openBook');
 openButton.addEventListener('click',()=>{
   if(coverScreen.classList.contains('opening'))return;
-  bookArea.classList.add('visible'); spread=0; render();
-  openButton.disabled=true; coverScreen.classList.add('opening');
-  setTimeout(()=>{coverScreen.style.display='none';},1400);
+
+  openButton.disabled=true;
+  spread=0;
+  coverScreen.classList.add('opening');
+
+  setTimeout(()=>{
+    coverScreen.style.display='none';
+    bookArea.classList.add('visible');
+    render();
+  },1400);
 });
 document.getElementById('prevSpread').addEventListener('click',()=>turn(-1));
 document.getElementById('nextSpread').addEventListener('click',()=>turn(1));
