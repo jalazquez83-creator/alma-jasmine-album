@@ -238,6 +238,72 @@ button { font:inherit; }
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after { transition-duration:.01ms !important; animation-duration:.01ms !important; }
 }
+
+  /* INTERIOR: acabado de álbum de lujo */
+.book {
+  border: 12px solid #451522;
+  border-radius: 7px;
+  background: #d8c4a5;
+  box-shadow:
+    0 30px 65px rgba(0,0,0,.65),
+    0 8px 0 #2b0912,
+    0 13px 0 #6d3440,
+    inset 0 0 0 2px #d9b66e,
+    inset 0 0 0 5px #6b3d32;
+}
+
+.page {
+  position: relative;
+  background:
+    radial-gradient(ellipse at center, rgba(255,255,255,.45), transparent 75%),
+    linear-gradient(90deg, rgba(130,95,55,.10), transparent 18%, transparent 82%, rgba(130,95,55,.08)),
+    repeating-linear-gradient(0deg, rgba(160,130,95,.018) 0px, rgba(160,130,95,.018) 1px, transparent 1px, transparent 4px),
+    #fff9ed;
+  box-shadow: inset 0 0 22px rgba(110,75,40,.10);
+}
+
+.page::before {
+  content: "";
+  position: absolute;
+  inset: 11px;
+  border: 1px solid rgba(184,145,81,.65);
+  outline: 1px solid rgba(184,145,81,.20);
+  outline-offset: 4px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.page-content {
+  position: relative;
+  z-index: 1;
+}
+
+.page-number {
+  z-index: 2;
+  color: #a17b43;
+  letter-spacing: 2px;
+}
+
+.page-title {
+  color: #713044;
+  text-shadow: 0 1px 0 #fff;
+}
+
+.page-kicker {
+  color: #a17b43;
+  letter-spacing: 3px;
+}
+
+.photo-slot,
+.video-slot {
+  border: 1px solid #c8a66e;
+  box-shadow: 0 4px 12px rgba(75,45,25,.10);
+  background: linear-gradient(135deg, #f8efdf, #e9dcc6);
+}
+
+.book::after {
+  box-shadow: 0 0 8px rgba(70,35,20,.25);
+}
 </style>
 </head>
 <body>
