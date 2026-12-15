@@ -191,7 +191,7 @@ button { font:inherit; }
 
 /* La tapa cubre el libro al inicio y gira sin trasladarse. */
 .cover-screen.opening .cover {
-  animation:albumCoverOpen 1.35s cubic-bezier(.65,0,.35,1) forwards;
+  animation:albumCoverOpen 0.85s cubic-bezier(.65,0,.35,1) forwards;
 }
 @keyframes albumCoverOpen {
   from { transform:translate3d(0,0,0) rotateY(0deg); }
@@ -433,7 +433,7 @@ openButton.addEventListener('click',()=>{
     coverScreen.style.display='none';
     bookArea.classList.add('visible');
     render();
-  },1400);
+  },900);
 });
 document.getElementById('prevSpread').addEventListener('click',()=>turn(-1));
 document.getElementById('nextSpread').addEventListener('click',()=>turn(1));
