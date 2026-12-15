@@ -417,21 +417,73 @@ function render(){
     if(pageIndex<0)return; spread=mobile?pageIndex:Math.floor(pageIndex/2); render();
   }));
 }
+
 function turn(dir){
-  const mobile=isMobile(), total=mobile?pages.length:Math.ceil(pages.length/2);
-  if(isTurning||spread+dir<0||spread+dir>=total)return;
-  if(mobile){spread+=dir;render();return;}
-  isTurning=true;
-  const oldLeft=left.innerHTML,oldRight=right.innerHTML;
-  spread+=dir;render();
-  const newLeft=left.innerHTML,newRight=right.innerHTML;
-  const sheet=document.createElement('div'); sheet.className='page-flip '+(dir>0?'forward':'backward');
-  const frontContent=dir>0?oldRight:oldLeft,backContent=dir>0?newLeft:newRight;
-  sheet.innerHTML=`<div class="page page-flip-face page-flip-front">${frontContent}</div><div class="page page-flip-face page-flip-back">${backContent}</div>`;
-  if(dir>0){left.innerHTML=oldLeft;right.innerHTML=newRight;}else{left.innerHTML=newLeft;right.innerHTML=oldRight;}
+  const mobile = isMobile();
+  const total = mobile ? pages.length : Math.ceil(pages.length / 2);
+
+  if(isTurning || spread + dir < 0 || spread + dir >= total) return;
+
+  if(mobile){
+    spread += dir;
+    render();
+    return;
+  }
+
+  isTurning = true;
+
+  const oldLeft = left.innerHTML;
+  const oldRight = right.innerHTML;
+
+  const nextSpread = spread + dir;
+  const nextLeftIndex = nextSpread * 2;
+
+  const newLeft = makePage(nextLeftIndex);
+  const newRight = makePage(nextLeftIndex + 1);
+
+  const sheet = document.createElement('div');
+  sheet.className = 'page-flip ' + (dir > 0 ? 'forward' : 'backward');
+
+  if(dir > 0){
+    // La página derecha gira y revela su reverso.
+    sheet.innerHTML = `
+      <div class="page page-flip-face page-flip-front">
+        ${oldRight}
+      </div>
+      <div class="page page-flip-face page-flip-back">
+        ${newLeft}
+      </div>
+    `;
+
+    left.innerHTML = oldLeft;
+    right.innerHTML = newRight;
+
+  } else {
+    // La página izquierda gira hacia atrás.
+    sheet.innerHTML = `
+      <div class="page page-flip-face page-flip-front">
+        ${oldLeft}
+      </div>
+      <div class="page page-flip-face page-flip-back">
+        ${newRight}
+      </div>
+    `;
+
+    left.innerHTML = newLeft;
+    right.innerHTML = oldRight;
+  }
+
   spreadEl.appendChild(sheet);
-  setTimeout(()=>{sheet.remove();render();isTurning=false;},780);
+
+  spread = nextSpread;
+
+  setTimeout(() => {
+    sheet.remove();
+    render();
+    isTurning = false;
+  }, 780);
 }
+
 const coverScreen=document.getElementById('coverScreen');
 const openButton=document.getElementById('openBook');
 const bookArea=document.getElementById('bookArea');
