@@ -77,27 +77,43 @@ button { font:inherit; }
 
 /* Escenario único: libro, tapa y controles quedan alineados dentro de la pantalla. */
 .book-area {
-  position:fixed; inset:0; z-index:10; display:none;
-  padding:clamp(8px,2vh,20px) 18px;
+  position:fixed;
+  inset:0;
+  z-index:10;
+  display:none;
+  padding:5px 1vw;
   background:transparent;
 }
+
 .book-area.visible {
   display:grid;
-  grid-template-rows:auto minmax(0,1fr) auto auto;
-  justify-items:center; align-items:center;
-  gap:clamp(5px,1.2vh,12px);
+  grid-template-rows:24px minmax(0,1fr) 38px 14px;
+  justify-items:center;
+  align-items:stretch;
+  gap:3px;
 }
-.book-heading {
-  align-self:center; text-align:center; color:var(--gold);
-  letter-spacing:4px; font-size:11px; line-height:1.2;
-  margin:0; padding:2px 0;
-}
+
 .book {
-  position:relative; width:min(1100px,100%); height:100%; max-height:650px;
-  min-height:0; margin:0; display:grid; grid-template-columns:1fr 1fr;
-  background:#e6d5b9; border:10px solid #4a1825; border-radius:5px;
-  box-shadow:0 25px 70px #16050b,inset 0 0 0 1px #b48d51;
-  perspective:1800px; overflow:visible;
+  position:relative;
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  min-height:0;
+  margin:0;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  background:#e6d5b9;
+  border:12px solid #451522;
+  border-radius:7px;
+  box-shadow:
+    0 30px 65px rgba(0,0,0,.65),
+    0 8px 0 #2b0912,
+    0 13px 0 #6d3440,
+    inset 0 0 0 2px #d9b66e,
+    inset 0 0 0 5px #6b3d32;
+  perspective:2200px;
+  overflow:visible;
 }
 .book::after {
   content:""; position:absolute; top:0; bottom:0; left:50%; width:20px;
@@ -301,11 +317,7 @@ button { font:inherit; }
   background: linear-gradient(135deg, #f8efdf, #e9dcc6);
 }
 
-.book::after {
-  box-shadow: 0 0 8px rgba(70,35,20,.25);
-}
-
-.book::before {
+  .book::before {
   content:"";
   position:absolute;
   left:-12px;
@@ -317,6 +329,57 @@ button { font:inherit; }
   z-index:9;
   pointer-events:none;
 }
+#leftPage,
+#rightPage {
+  cursor:pointer;
+}
+
+.page-flip {
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:50%;
+  z-index:8;
+  transform-style:preserve-3d;
+  pointer-events:none;
+}
+
+.page-flip.forward {
+  right:0;
+  transform-origin:left center;
+  animation:flipForward .85s ease-in-out forwards;
+}
+
+.page-flip.backward {
+  left:0;
+  transform-origin:right center;
+  animation:flipBackward .85s ease-in-out forwards;
+}
+
+.page-flip-face {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+}
+
+.page-flip-back {
+  transform:rotateY(180deg);
+}
+
+@keyframes flipForward {
+  from { transform:rotateY(0deg); }
+  to { transform:rotateY(-180deg); }
+}
+
+@keyframes flipBackward {
+  from { transform:rotateY(0deg); }
+  to { transform:rotateY(180deg); }
+}
+  
 </style>
 </head>
 <body>
@@ -347,6 +410,11 @@ button { font:inherit; }
   <div class="book-footer">ALMA JASMINE · MIS XV AÑOS · 2026</div>
 </main>
 
+  <div id="photoViewer" class="photo-viewer">
+  <button id="closePhoto" type="button" aria-label="Cerrar">×</button>
+  <img id="largePhoto" src="" alt="Fotografía ampliada">
+</div>
+  
 <script>
 const chapters = [
   {id:'invitacion',nav:'La invitación',title:'Una invitación a soñar',phrase:'El comienzo de una noche inolvidable.',intro:'Un recuerdo de la invitación que preparé con tanto amor.',photos:['Mi invitación web'],feature:true},
@@ -501,6 +569,18 @@ openButton.addEventListener('click',()=>{
   },900);
 });
 document.getElementById('prevSpread').addEventListener('click',()=>turn(-1));
+  spreadEl.addEventListener('click', e => {
+  if (e.target.closest('a, button, img, video, .photo-slot')) return;
+
+  const rect = spreadEl.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+
+  if (x > rect.width / 2) {
+    turn(1);
+  } else {
+    turn(-1);
+  }
+});
 document.getElementById('nextSpread').addEventListener('click',()=>turn(1));
 window.addEventListener('resize',()=>{spread=0;if(bookArea.classList.contains('visible'))render();});
 let touchX=0;
