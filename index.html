@@ -420,6 +420,7 @@ function turn(dir){
   setTimeout(()=>{sheet.remove();render();isTurning=false;},780);
 }
 const coverScreen=document.getElementById('coverScreen');
+const openButton=document.getElementById('openBook');
 const bookArea=document.getElementById('bookArea');
 openButton.addEventListener('click',()=>{
   if(coverScreen.classList.contains('opening'))return;
