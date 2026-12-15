@@ -97,7 +97,7 @@ button { font:inherit; }
   min-height:0; margin:0; display:grid; grid-template-columns:1fr 1fr;
   background:#e6d5b9; border:10px solid #4a1825; border-radius:5px;
   box-shadow:0 25px 70px #16050b,inset 0 0 0 1px #b48d51;
-  perspective:1800px; overflow:visible;
+  perspective:1800px; overflow:clip;
 }
 .book::after {
   content:""; position:absolute; top:0; bottom:0; left:50%; width:20px;
@@ -176,7 +176,7 @@ button { font:inherit; }
 .spread-count { color:var(--gold); font-size:12px; letter-spacing:1px; }
 .book-footer { text-align:center; color:#c6a66b; font-size:10px; letter-spacing:3px; padding:2px 0; }
 .page-flip {
-  position:absolute; top:0; bottom:8px; width:50%; z-index:8;
+  position:absolute; top:0; bottom:0; width:50%; z-index:8;
   transform-style:preserve-3d; pointer-events:none;
 }
 .page-flip.forward { right:0; transform-origin:left center; animation:flipForward .75s ease-in-out forwards; }
