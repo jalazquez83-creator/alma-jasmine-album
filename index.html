@@ -397,7 +397,7 @@ button { font:inherit; }
   <div class="book-footer">ALMA JASMINE · MIS XV AÑOS · 2026</div>
 </main>
 
-  <div id="photoViewer" class="photo-viewer">
+<div id="photoViewer" class="photo-viewer" style="display:none;">
   <button id="closePhoto" type="button" aria-label="Cerrar">×</button>
   <img id="largePhoto" src="" alt="Fotografía ampliada">
 </div>
@@ -543,17 +543,21 @@ const coverScreen=document.getElementById('coverScreen');
 const openButton=document.getElementById('openBook');
 const bookArea=document.getElementById('bookArea');
 openButton.addEventListener('click',()=>{
-  if(coverScreen.classList.contains('opening'))return;
+  if(coverScreen.classList.contains('opening')) return;
 
-  openButton.disabled=true;
-  spread=0;
+  openButton.disabled = true;
+  spread = 0;
+
+  // Primero mostramos y preparamos el libro debajo de la tapa.
+  bookArea.classList.add('visible');
+  render();
+
+  // Después hacemos girar la portada.
   coverScreen.classList.add('opening');
 
   setTimeout(()=>{
-    coverScreen.style.display='none';
-    bookArea.classList.add('visible');
-    render();
-  },900);
+    coverScreen.style.display = 'none';
+  }, 900);
 });
 document.getElementById('prevSpread').addEventListener('click',()=>turn(-1));
   spreadEl.addEventListener('click', e => {
