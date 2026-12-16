@@ -385,6 +385,67 @@ button { font:inherit; }
   from { transform:rotateY(0deg); }
   to { transform:rotateY(180deg); }
 }
+  /* NUEVA ESTRUCTURA CUADRADA DEL ÁLBUM */
+
+/* PORTADA CERRADA: cuadrada y centrada */
+.cover {
+  width: min(calc(100vw - 40px), calc(100dvh - 40px), 760px);
+  height: min(calc(100vw - 40px), calc(100dvh - 40px), 760px);
+  min-height: 0;
+  aspect-ratio: 1 / 1;
+  padding: 25px;
+}
+
+/* Rosa centrada en la parte superior */
+.cover-rose {
+  left: 50%;
+  top: 7%;
+  transform: translateX(-50%);
+  width: 31%;
+  max-width: 230px;
+}
+
+/* Texto debajo de la rosa */
+.cover-content {
+  width: 100%;
+  margin: 0;
+  padding-top: min(34%, 230px);
+}
+
+/* LIBRO ABIERTO: dos páginas cuadradas */
+@media (min-width: 761px) {
+  .book {
+    width: min(calc(100vw - 24px), calc((100dvh - 104px) * 2));
+    height: min(calc(100dvh - 104px), calc((100vw - 24px) / 2));
+    aspect-ratio: 2 / 1;
+    justify-self: center;
+    align-self: center;
+  }
+}
+
+/* CELULAR: una página cuadrada por vez */
+@media (max-width: 760px) {
+  .cover {
+    width: min(calc(100vw - 24px), calc(100dvh - 24px));
+    height: min(calc(100vw - 24px), calc(100dvh - 24px));
+  }
+
+  .cover-rose {
+    width: min(34%, 145px);
+  }
+
+  .cover-content {
+    padding-top: min(36%, 155px);
+    margin: 0;
+  }
+
+  .book {
+    width: min(calc(100vw - 20px), calc(100dvh - 120px));
+    height: min(calc(100vw - 20px), calc(100dvh - 120px));
+    aspect-ratio: 1 / 1;
+    margin: auto;
+  }
+}
   
 </style>
 </head>
