@@ -29,19 +29,64 @@ button { font:inherit; }
   padding:20px; perspective:2200px; background:transparent;
 }
 .cover {
-  position:relative; isolation:isolate; overflow:hidden;
-  width:calc(100vw - 24px);
-  height:calc(100dvh - 24px);
-  min-height:0; margin:0; padding:clamp(25px,5vw,65px) 5%;
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
-  transform-origin:left center; transform-style:preserve-3d;
-  backface-visibility:visible;
+  position:relative;
+  isolation:isolate;
+  overflow:visible;
+
+  width:min(760px, calc(100vw - 90px), calc(100dvh - 40px));
+  aspect-ratio:1 / 1;
+  height:auto;
+  min-height:0;
+  margin:0;
+  padding:clamp(25px,5vw,65px) 5%;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+
+  transform-origin:left center;
+  transform-style:preserve-3d;
+  backface-visibility:hidden;
+
   background:
     linear-gradient(rgba(35,3,13,.12),rgba(35,3,13,.25)),
     url('./images/velvet-background.jpg') center/cover no-repeat;
-  border:1px solid var(--gold);
-  box-shadow:0 25px 70px #17040c,inset 0 0 35px rgba(0,0,0,.35);
+
+  border:2px solid #d9b66e;
+  border-left:15px solid #260610;
+  border-radius:5px 9px 9px 5px;
+
+  box-shadow:
+    -8px 0 0 #16030a,
+    -4px 0 0 #7c4050,
+    0 5px 0 #2b0912,
+    0 10px 0 #6d3440,
+    12px 22px 35px rgba(0,0,0,.65),
+    inset 0 0 35px rgba(0,0,0,.35);
 }
+  /* GROSOR Y BORDES DE LAS HOJAS */
+.cover::after {
+  content:"";
+  position:absolute;
+  inset:8px -15px -13px 8px;
+  z-index:-1;
+  border-right:2px solid #b99a69;
+  border-bottom:3px solid #6b3d32;
+  border-radius:2px 8px 8px 2px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      #fff8eb 0px,
+      #fff8eb 2px,
+      #d8c9ae 3px,
+      #fff8eb 4px
+    );
+  box-shadow:
+    4px 5px 8px rgba(0,0,0,.55),
+    0 10px 0 #6b3d32;
+}
+  
 .cover::before {
   content:""; position:absolute; inset:12px;
   background:url('./images/gold-frame.png') center/100% 100% no-repeat;
