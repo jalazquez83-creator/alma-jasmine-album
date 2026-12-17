@@ -73,32 +73,32 @@ button { font:inherit; }
  
 /* HOJAS DEL ÁLBUM */
 .cover-pages {
-  .cover-pages {
   position:absolute;
   top:7px;
   right:-30px;
   bottom:-19px;
   left:10px;
-  z-index:-1;
+  z-index:1;
   pointer-events:none;
 
-  border-right:5px solid #8a6047;
-  border-bottom:5px solid #76513f;
+  border-right:3px solid #b99a69;
+  border-bottom:4px solid #8a6047;
   border-radius:2px 9px 9px 2px;
 
   background:
     repeating-linear-gradient(
-      to bottom,
+      0deg,
       #fffaf0 0px,
       #fffaf0 2px,
-      #d8c8ad 3px,
+      #e1d3bc 3px,
       #fffaf0 4px
     );
 
   box-shadow:
-    4px 4px 0 #b7a184,
-    8px 8px 0 #76513f,
-    12px 12px 12px rgba(0,0,0,.55);
+    3px 4px 5px rgba(0,0,0,.35),
+    6px 8px 0 #b7a184,
+    9px 12px 0 #76513f,
+    12px 16px 10px rgba(0,0,0,.5);
 }
   
 .cover::before {
