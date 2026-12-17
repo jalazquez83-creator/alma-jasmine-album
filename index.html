@@ -70,13 +70,13 @@ button { font:inherit; }
     inset 5px 0 7px rgba(225,174,119,.22),
     inset 0 0 35px rgba(0,0,0,.35);
 }
-  /* GROSOR Y BORDES DE LAS HOJAS */
-
-.cover::after {
-  content:"";
+ 
+/* HOJAS DEL ÁLBUM */
+.cover-pages {
   position:absolute;
   inset:7px -30px -19px 10px;
   z-index:1;
+  pointer-events:none;
 
   border-right:3px solid #b99a69;
   border-bottom:4px solid #8a6047;
@@ -507,7 +507,8 @@ button { font:inherit; }
 </head>
 <body>
 <section class="cover-screen" id="coverScreen">
-  <div class="cover">
+ <div class="cover">
+    <div class="cover-pages"></div>
     <div class="cover-rose"><img src="./images/red-rose.png" alt="Rosa roja de terciopelo"></div>
     <div class="cover-content">
       <div class="cover-small">Una historia para recordar</div>
